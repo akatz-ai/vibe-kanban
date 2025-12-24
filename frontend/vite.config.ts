@@ -63,6 +63,11 @@ export default defineConfig({
   },
   server: {
     port: parseInt(process.env.FRONTEND_PORT || "3000"),
+    allowedHosts: [
+      "localhost",
+      "127.0.0.1",
+      ".ts.net", // Allow all Tailscale hosts
+    ],
     proxy: {
       "/api": {
         target: `http://localhost:${process.env.BACKEND_PORT || "3001"}`,
